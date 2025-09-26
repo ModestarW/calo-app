@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz@0,14..32;1,14..32&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/fontawesome.css">
+    <link rel="stylesheet" href="css/bootstrap.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/bootstrap.bundle.min.js" defer></script>
+    <script src="js/script.js" defer></script>
+    <title>Calo App</title>
+</head>
+<body>
+    <header class="py-2 bg-white">
+     <div class="d-sm-flex justify-content-between align-items-center w-75 m-auto">
+        <h2 class="text-primary text-bold"><i class="fa-solid fa-chart-column"></i> Calo</h2>
+        <div>
+            <button id="reset" class="btn btn-outline-primary"><i class= "fa-solid fa-arrow-rotate-left"></i> Reset Day</button>
+            <button class="btn btn-primary text-white mx-3"
+            data-bs-toggle="modal" 
+            data-bs-target="#daily-limit-modal">
+            Set Daily Limit
+            </button>
+        </div>
+     </div>
+    </header>
+    
+    <!-- Stats -->
+    <section class="stats my-5 py-5 px-2 bg-white w-75 m-auto rounded-4 shadow-xl">
+        <div class="row g-4 px-3">
+            <div class="col-lg-3 offset-lg-4">
+                <div class="card text-center bg-secondary text-white border-0 rounded-4">
+                    <div class="card-body">
+                        <div id="calories-limit" class="fs-3 fw-bold"></div>
+                        <p>Daily Calorie Limit</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3">
+                <div class="card text-center bg-primary text-white border-0 rounded-4">
+                    <div class="card-body">
+                        <div id="calories-total" class="fs-3 fw-bold"></div>
+                        <p>Gain/Loss</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row g-4 d-flex align-items-center my-5 mx-5">
+           <div class="col-lg-3 col-md-6 mx-auto position-relative">
+            <div class="ratio ratio-1x1">
+                <svg id="calorie-progress-circle" viewBox="0 0 56 56" style="width:100%; height:100%;">
+                 <circle cx="28" cy="28" r="25" stroke="#e9ecef" stroke-width="4" fill="none" />
+                 <circle id="calorie-progress" cx="28" cy="28" r="25" stroke="#4caf50" stroke-width="4"
+                 fill="none" stroke-dasharray="157.08" stroke-dashoffset="125.66"
+                 stroke-linecap="round" transform="rotate(-90 28 28)" />
+                </svg>
+            </div>
+             <div class="position-absolute top-50 start-50 translate-middle text-center">
+               <div id="calorie-progress-text" class="fw-bold fs-3 text-primary"></div>
+               <div class="text-muted fs-6">of daily goal</div>
+             </div>
+           </div>
+           <div class="col-lg-3 col-md-6">
+            <div class="card card-1 bg-secondary border-0">
+                <div class="card-body text-center">
+                    <div class="card-title"><i class="fa-solid fa-utensils fa-2x text-white"></i></div>
+                    <h3 id="calories-consumed" class="card-text text-white fw-bold"></h3>
+                    <p class="fs-6 text-white">Consumed</p>
+                </div>
+            </div>
+           </div>
+           <div class="col-lg-3 col-md-6">
+            <div class="card card-2 bg-warning border-0">
+                <div class="card-body text-center">
+                    <div class="card-title"><i class="fa-solid fa-dumbbell fa-2x text-white"></i></div>
+                    <h3 id="calories-burned" class="card-text text-white fw-bold"></h3>
+                    <p class="fs-6 text-white">Burned</p>
+                </div>
+            </div>
+           </div>
+           <div class="col-lg-3 col-md-6">
+            <div class="card card-3 bg-primary border-0">
+                <div class="card-body text-center">
+                    <div class="card-title"><i class="fa-solid fa-gauge fa-2x text-white"></i></div>
+                    <h3 id="calories-remaining" class="card-text text-white fw-bold"></h3>
+                    <p class="fs-6 text-white">Remaining</p>
+                </div>
+            </div>
+           </div>
+        </div>
+    </section>
+    <section>
+        <div class="filter my-5 px-5 w-75 m-auto">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <div>
+                        <input type="text" 
+                        id="filter-meals" 
+                        class="form-control" 
+                        placeholder="Filter Meals...">
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div>
+                        <input type="text" 
+                        id="filter-workouts" 
+                        class="form-control" 
+                        placeholder="Filter Workouts...">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="items w-75 m-auto mb-5">
+        <div class="row g-3">
+            <div class="col-md-6">
+                <div class="btn-cursor bg-secondary p-3 border rounded-4 
+                text-center text-white fw-bold"
+                data-bs-toggle="collapse"
+                data-bs-target="#collapse-meal"
+                aria-expanded="false"
+                aria-control="collapse-meal"
+                >
+                <i class="fa-solid fa-plus"></i> Add Meal
+                </div>
+                <!-- Add Meal Form -->
+                <div class="collapse" id="collapse-meal">
+                   <div class="card card-body mt-3">
+                    <form id="meal-form">
+                        <div class="mb-3">
+                            <input type="text"
+                            class="form-control"
+                            id="meal-name"
+                            placeholder="Enter Meal or Item">
+                        </div>
+                        <div class="mb-3">
+                            <input type="number"
+                            class="form-control"
+                            id="meal-calories"
+                            placeholder="Enter Calories">
+                        </div>
+                        <button type="submit" class="btn btn-secondary text-white">
+                            Add Meal Item
+                        </button>
+                    </form>
+                   </div>
+                </div>
+
+                <div id="meal-items"></div>
+            </div>
+            <div class="col-md-6">
+                <div class="btn-cursor bg-warning p-3 border rounded-4 
+                text-center text-white fw-bold"
+                data-bs-toggle="collapse"
+                data-bs-target="#collapse-workout"
+                aria-expanded="false"
+                aria-control="collapse-workout"
+                >
+                <i class="fa-solid fa-plus"></i> Add Workout
+                </div>
+                <!-- Add Workout Form -->
+                <div class="collapse" id="collapse-workout">
+                   <div class="card card-body mt-3">
+                    <form id="workout-form">
+                        <div class="mb-3">
+                            <input type="text"
+                            class="form-control"
+                            id="workout-name"
+                            placeholder="Enter Workout">
+                        </div>
+                        <div class="mb-3">
+                            <input type="number"
+                            class="form-control"
+                            id="workout-calories"
+                            placeholder="Enter Calories">
+                        </div>
+                        <button type="submit" class="btn btn-warning text-white">
+                            Add Workout Item
+                        </button>
+                    </form>
+                   </div>
+                </div>
+
+                <div id="workout-items"></div>
+            </div> 
+        </div>
+    </section>
+
+    <!-- Calorie Limit Modal -->
+    <div
+      class="modal fade"
+      id="daily-limit-modal"
+      tabindex="-1"
+      aria-labelledby="limitModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h1 class="modal-title fs-5" id="limitModalLabel">
+              Set Daily Limit
+            </h1>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <form id="limit-form">
+              <div class="mb-3">
+                <label for="limit" class="form-label"
+                  >Daily Calorie Limit</label
+                >
+                <input
+                  type="text"
+                  class="form-control"
+                  id="limit"
+                  placeholder="2000"
+                />
+              </div>
+
+              <button type="submit" class="btn btn-primary text-white">
+                Save
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+</body>
+</html>

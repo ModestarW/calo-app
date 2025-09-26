@@ -1,0 +1,18 @@
+$font-family-sans-serif: 'Inter', sans-serif;
+
+//Custom colors
+$primary: #4caf50;
+$secondary: #2196f3;
+$warning: #ff9800;
+$light: #f0fff4;
+$body-bg: $light;
+
+//buttons
+$button-radius: 40px;
+
+$btn-border-radius: $button-radius;
+$btn-border-radius-sm: $button-radius;
+$btn-border-radius-lg: $button-radius;
+
+
+@import '../node_modules/bootstrap/scss/bootstrap.scss';

@@ -1,0 +1,17 @@
+{
+  "name": "calo-app",
+  "version": "1.0.0",
+  "description": "An app that tracks calorie intake",
+  "main": "index.js",
+  "scripts": {
+    "sass:build": "sass --no-source-map scss:css",
+    "sass:watch": "sass --no-source-map --watch scss:css"
+  },
+  "author": "Modestar Wandili",
+  "license": "MIT",
+  "dependencies": {
+    "@fortawesome/fontawesome-free": "^6.7.2",
+    "bootstrap": "^5.3.7",
+    "sass": "^1.89.2"
+  }
+}
